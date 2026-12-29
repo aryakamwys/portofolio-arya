@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./index.module.css";
+import { AboutDesk, ContactDesk, Cat } from "./Scrapbook";
 
 const folders = [
   { number: "01", title: "WORK", href: "/academy", color: "work" },
@@ -98,10 +99,10 @@ export default function Home() {
           </Entry>
           );
         })}
-        <div className={styles.location}>INDONESIA <span>—</span> AVAILABLE FOR COLLABORATION</div>
+        <div className={styles.indexCat}><Cat sound={playPaper}/></div><div className={styles.location}>INDONESIA <span>—</span> AVAILABLE FOR COLLABORATION</div>
       </div>
-      <section id="about" className={styles.detail}><a href="#index" onClick={returnToIndex} className={styles.back}>↑ INDEX</a><p>03 / ABOUT</p><h1>Muhammad Arya Kamal.</h1><p>Information Systems student at Telkom University. Building web and mobile applications, AI integrations and automation systems.</p><Link href="/academy">SELECTED WORK ↗</Link></section>
-      <section id="contact" className={styles.detail}><a href="#index" onClick={returnToIndex} className={styles.back}>↑ INDEX</a><p>04 / CONTACT</p><h2>Let’s talk.</h2><a href="mailto:aryakaml24@gmail.com">EMAIL ↗</a><a href="https://github.com/aryakamwys">GITHUB ↗</a><a href="https://linkedin.com/in/muhammadaryakamal/">LINKEDIN ↗</a></section>
+      <AboutDesk back={returnToIndex} sound={playPaper} detailClass={styles.detail}/>
+      <ContactDesk back={returnToIndex} sound={playPaper} detailClass={styles.detail}/>
       {intro && <div className={styles.splash}><div className={styles.splashPaper}><strong>ARYA<br/>KAMAL.</strong><small>PERSONAL FILES / 2026</small><svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L48 54L100 7M0 90L48 54L82 130M48 54L100 95M48 54L25 0M48 54L0 115" fill="none" stroke="#aaa497" strokeWidth=".7"/></svg></div><Image src="/ball.webp" className={styles.splashBall} alt="" width={150} height={150} priority /><button type="button" className={styles.skipIntro} onClick={skipIntro}>SKIP INTRO ↗</button></div>}
     </main>
   );
