@@ -153,3 +153,5 @@
 .index[data-motion="off"] *, .index[data-motion="off"] *::before,.index[data-motion="off"] *::after{animation:none!important;transition:none!important}
 .index[data-motion="off"] .folder .visual{transform:none!important}
 .index[data-motion="off"] .splash{display:none}
+
+.indexCat{position:absolute;z-index:12;right:4%;bottom:1%;width:clamp(65px,8vw,125px)}.indexCat button{padding:0}.indexCat button span{font-size:10px}.index[data-opening] .indexCat{display:none}
