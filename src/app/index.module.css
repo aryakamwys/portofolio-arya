@@ -185,3 +185,15 @@
 .folder:hover .asset,.folder[data-hovered="true"] .asset{transform:none}
 .folder:hover .visual,.folder[data-hovered="true"] .visual{overflow:visible}
 @media(max-width:767px){.folders{display:flex;gap:0;padding:8px 0 32px}.folder.work,.folder.archive,.folder.about,.folder.contact{height:24%;max-height:none}.folder .visual{inset:0 3%}.folder .label,.archive .label,.contact .label{font-size:clamp(19px,5.5vw,34px);left:15%;top:46%}.archive .label,.contact .label{left:49%}}
+
+/* Preserve the original artwork proportions; overlap rather than stretch. */
+.folders{display:flex;align-items:center;justify-content:flex-start;padding:12px 0 36px;gap:0;--file-width:min(54vw,55dvh,560px)}
+.folder.work,.folder.archive,.folder.about,.folder.contact{width:var(--file-width);height:23%;flex-shrink:0;max-height:none}
+.folder.work,.folder.about{margin-right:min(22vw,240px)}
+.folder.archive,.folder.contact{margin-left:min(22vw,240px)}
+.folder .visual{inset:0;overflow:visible}
+.folder .asset,.archive .asset,.contact .asset{inset:auto;left:0;top:0;width:100%;height:auto;aspect-ratio:1.25;object-fit:contain;scale:none;filter:drop-shadow(0 3px 3px #0002)}
+.folder .label,.archive .label,.contact .label{left:12%;top:calc(var(--file-width) * .24);font-size:clamp(18px,2.6vw,42px);font-style:normal;z-index:2}
+.folder.contact .asset{height:100%;width:100%;object-fit:contain;aspect-ratio:auto}
+.folder.contact .label{top:48%;left:50%;transform:translateX(-50%)}
+@media(max-width:767px){.folders{--file-width:min(70vw,44dvh);padding-top:8px}.folder.work,.folder.about{margin-right:12vw}.folder.archive,.folder.contact{margin-left:12vw}.folder .label,.archive .label,.contact .label{font-size:clamp(16px,4.6vw,28px)}}
