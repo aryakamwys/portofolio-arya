@@ -109,3 +109,34 @@
 .hit{width:100%;height:100%}
 @media(max-width:700px){.headerRight{gap:5px}.soundToggle{font-size:9px;padding:5px}.edition{display:none}}
 @media(prefers-reduced-motion:reduce){.splash,.index[data-intro] .folder,.folder[data-hovered="true"] *{animation:none!important}.splash{display:none}}
+
+/* Compact portrait layout: preserve four full-width folder tabs and safe areas. */
+@media screen and (max-width:767px){
+.index{height:100dvh;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+.header{height:auto;min-height:76px;padding:12px max(16px,env(safe-area-inset-left));gap:8px}
+.identity{min-width:0}.identity a{font-size:clamp(17px,5vw,26px)}.identity span{font-size:9px;letter-spacing:0;line-height:1.4}
+.headerRight{flex-shrink:0}.soundToggle{min-height:44px;padding:8px;font-size:10px}
+.folders{margin-bottom:env(safe-area-inset-bottom,0px)}
+.folder .label{font-size:clamp(18px,5.2vw,38px);top:8%;left:16%}
+.archive .label,.contact .label{left:51%;font-size:clamp(17px,4.9vw,36px)}
+.work{top:4%}.archive{top:25%}.about{top:46%}.contact{top:67%;height:33%}
+.folder .paper{left:63%;top:45%;width:18%;min-width:0;padding:4px}
+.folder .paper small,.folder .ticket small,.folder .stamp small{font-size:7px;margin-top:3px}
+.folder .star{left:9%;top:44%;font-size:clamp(28px,10vw,54px)}
+.folder .ticket{left:12%;top:44%;font-size:20px;padding:5px 8px}
+.folder .note{left:66%;top:43%;font-size:13px;padding:7px 9px}
+.folder .stamp{left:14%;top:44%;font-size:18px;padding:5px 8px}
+.location{padding:0 16px 10px;font-size:9px;line-height:1.3}
+.detail:target{padding:calc(24px + env(safe-area-inset-top,0px)) 20px calc(24px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+.detail h1,.detail h2{font-size:clamp(32px,10vw,56px);margin:20px 0}
+.detail p{font-size:14px;line-height:1.65}.detail a{min-height:44px;display:inline-flex;align-items:center;margin:4px 16px 4px 0}
+.splashPaper{width:min(65vw,260px,48dvh);padding:24px}.splashPaper strong{font-size:clamp(23px,8vw,42px)}
+.skipIntro{bottom:calc(20px + env(safe-area-inset-bottom,0px));min-height:44px}
+}
+@media screen and (max-height:540px) and (orientation:landscape){
+.header{height:54px;min-height:0;padding-block:4px}.identity span{display:none}
+.folder .label,.archive .label,.contact .label{font-size:min(4.8vw,7dvh)}
+.folder :is(.paper,.star,.ticket,.note,.stamp){display:none}
+.splashPaper{width:min(32vw,45dvh);padding:12px}.splashPaper strong{font-size:22px}
+}
+@media(pointer:coarse){.index:not([data-opening]) .folder:active .visual{transform:translateY(-8px)}}
