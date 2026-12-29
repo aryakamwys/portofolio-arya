@@ -66,34 +66,26 @@
   .folder .label{font-size:min(6vw,6dvh)}
 }
 
-/* Folder motion: keep the original stacking order during hover. */
-.folder{transition:transform 280ms cubic-bezier(.22,.8,.25,1);pointer-events:none}
-.shape path,.folder .label,.folder .paper,.folder .star,.folder .ticket,.folder .note,.folder .stamp{pointer-events:auto;cursor:pointer}
-.folder .label,.folder .paper,.folder .star,.folder .ticket,.folder .note,.folder .stamp{user-select:none}
-@media(hover:hover) and (pointer:fine){.folder:hover{transform:translateY(-14px)}.folder:hover .label{text-decoration:none}}
-.folder:focus-visible{transform:translateY(-14px)}
-.index[data-opening] .folder{pointer-events:none}
-.index[data-opening] .folder *{pointer-events:none}
-.index[data-opening] .folder[data-active="true"]{z-index:10;transform:none;animation:folderExpand 620ms cubic-bezier(.65,0,.22,1) forwards}
+
+.folder{pointer-events:none;transition:none}
+.folder .shape{pointer-events:none}
+.folder .shape path{pointer-events:visiblePainted;cursor:pointer}
+.folder :is(.label,.paper,.star,.ticket,.note,.stamp){pointer-events:auto;cursor:pointer}
+.folder .visual{position:absolute;inset:0;pointer-events:none;transition:transform 280ms cubic-bezier(.22,.8,.25,1)}
+.folder .hit{position:absolute;inset:0;pointer-events:none}
+.folder .hit path{pointer-events:visiblePainted;cursor:pointer}
+.folder .visual *{pointer-events:none!important}
+.index:not([data-opening]) .folder[data-hovered="true"] .visual,.index:not([data-opening]) .folder:focus-visible .visual{transform:translateY(-18px)}
+.folder:hover .label{text-decoration:none}
+.index[data-opening] .folder *{pointer-events:none!important}
+.index[data-opening] .folder[data-active="true"]{z-index:10;animation:folderExpand 620ms cubic-bezier(.65,0,.22,1) forwards}
 .index[data-opening] .folder[data-active="true"] .shape{animation:flattenFolder 620ms cubic-bezier(.65,0,.22,1) forwards}
-.index[data-opening] .folder[data-active="true"] .label{animation:labelExit 420ms ease forwards}
-.index[data-opening] .folder[data-active="true"] :is(.paper,.star,.ticket,.note,.stamp){animation:labelExit 300ms ease forwards}
-@keyframes folderExpand{to{top:0;height:100%;transform:none}}
+.index[data-opening] .folder[data-active="true"] :is(.label,.paper,.star,.ticket,.note,.stamp){animation:labelExit 300ms ease forwards}
+@keyframes folderExpand{to{top:0;height:100%}}
 @keyframes flattenFolder{to{background:currentColor}}
 @keyframes labelExit{to{opacity:0;transform:translateY(-18px)}}
 .detail:target{animation:detailEnter 300ms ease both}
 @keyframes detailEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.index[data-returning] .folders{animation:folderReturn 420ms cubic-bezier(.22,.8,.25,1) both}
+.index[data-returning] .folders{animation:folderReturn 420ms ease both}
 @keyframes folderReturn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.folder,.folder:hover,.folder:focus-visible{transform:none;transition:none}.index[data-opening] .folder[data-active="true"],.index[data-opening] .folder[data-active="true"] *,.detail:target,.index[data-returning] .folders{animation:none!important}}
-
-/* Keep hit areas stationary while the visible folder moves. */
-.folder{pointer-events:auto;transition:none}
-.folder:hover,.folder:focus-visible{transform:none}
-.folder .shape,.folder .label,.folder .paper,.folder .star,.folder .ticket,.folder .note,.folder .stamp{transition:translate 280ms cubic-bezier(.22,.8,.25,1);pointer-events:none}
-@media(hover:hover) and (pointer:fine){
-.index:not([data-opening]) .folder:hover :is(.shape,.label,.paper,.star,.ticket,.note,.stamp){translate:0 -14px}
-}
-.index:not([data-opening]) .folder:focus-visible :is(.shape,.label,.paper,.star,.ticket,.note,.stamp){translate:0 -14px}
-.index[data-opening] .folder{pointer-events:none}
-@media(prefers-reduced-motion:reduce){.folder *{transition:none!important;translate:none!important}}
+@media(prefers-reduced-motion:reduce){.folder .visual{transition:none}.index:not([data-opening]) .folder[data-hovered="true"] .visual,.index:not([data-opening]) .folder:focus-visible .visual{transform:none}.index[data-opening] .folder[data-active="true"],.index[data-opening] .folder[data-active="true"] *,.detail:target,.index[data-returning] .folders{animation:none!important}}
