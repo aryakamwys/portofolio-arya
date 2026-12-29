@@ -86,3 +86,14 @@
 .index[data-returning] .folders{animation:folderReturn 420ms cubic-bezier(.22,.8,.25,1) both}
 @keyframes folderReturn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.folder,.folder:hover,.folder:focus-visible{transform:none;transition:none}.index[data-opening] .folder[data-active="true"],.index[data-opening] .folder[data-active="true"] *,.detail:target,.index[data-returning] .folders{animation:none!important}}
+
+/* Keep hit areas stationary while the visible folder moves. */
+.folder{pointer-events:auto;transition:none}
+.folder:hover,.folder:focus-visible{transform:none}
+.folder .shape,.folder .label,.folder .paper,.folder .star,.folder .ticket,.folder .note,.folder .stamp{transition:translate 280ms cubic-bezier(.22,.8,.25,1);pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+.index:not([data-opening]) .folder:hover :is(.shape,.label,.paper,.star,.ticket,.note,.stamp){translate:0 -14px}
+}
+.index:not([data-opening]) .folder:focus-visible :is(.shape,.label,.paper,.star,.ticket,.note,.stamp){translate:0 -14px}
+.index[data-opening] .folder{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.folder *{transition:none!important;translate:none!important}}
