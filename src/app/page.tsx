@@ -14,6 +14,32 @@ const folders = [
 
 export default function Home() {
   const router = useRouter();
+  const [intro, setIntro] = useState(false);
+  const [sound, setSound] = useState(true);
+  const audio = useRef<AudioContext | null>(null);
+  useEffect(() => {
+    if (sessionStorage.getItem("paper-intro-seen") || window.location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = window.setTimeout(() => setIntro(true), 0);
+    const end = window.setTimeout(() => { setIntro(false); sessionStorage.setItem("paper-intro-seen", "1"); }, 2350);
+    return () => { clearTimeout(start); clearTimeout(end); };
+  }, []);
+  function skipIntro() { setIntro(false); sessionStorage.setItem("paper-intro-seen", "1"); }
+  function playPaper() {
+    if (!sound) return;
+    try {
+      const ctx = audio.current ?? (audio.current = new AudioContext());
+      void ctx.resume().catch(() => {});
+      const duration = .18;
+      const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2) * (.45 + .55 * Math.abs(Math.sin(i / 90)));
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      const filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.value = 1900; filter.Q.value = .7;
+      const gain = ctx.createGain(); gain.gain.value = .13;
+      source.connect(filter).connect(gain).connect(ctx.destination); source.start();
+    } catch { /* Audio is optional. */ }
+  }
   const [opening, setOpening] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [returning, setReturning] = useState(false);
@@ -27,7 +53,8 @@ export default function Home() {
   function openFolder(event: MouseEvent<HTMLAnchorElement>, folder: typeof folders[number]) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
-    if (opening) return;
+    if (opening || intro) return;
+    playPaper();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReturning(false);
     setHovered(null);
@@ -39,14 +66,15 @@ export default function Home() {
   }
   function returnToIndex(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault();
+    playPaper();
     window.location.hash = "index";
     setReturning(true);
   }
   return (
-    <main id="index" className={styles.index} data-opening={opening || undefined} data-returning={returning || undefined}>
+    <main id="index" className={styles.index} data-intro={intro || undefined} data-opening={opening || undefined} data-returning={returning || undefined}>
       <header className={styles.header}>
         <div className={styles.identity}><Link href="/">ARYA KAMAL</Link><span>SOFTWARE ENGINEERING /<br/>WEB / MOBILE / AUTOMATION</span></div>
-        <span className={styles.edition}>PORTFOLIO INDEX<br/>2026 · VER. 01</span>
+        <div className={styles.headerRight}><button type="button" className={styles.soundToggle} aria-pressed={sound} onClick={() => setSound(value => !value)}>SOUND {sound ? "ON" : "OFF"}</button><span className={styles.edition}>PORTFOLIO INDEX<br/>2026 · VER. 01</span></div>
       </header>
       <div className={styles.folders}>
         {folders.map((folder, i) => {
@@ -73,6 +101,7 @@ export default function Home() {
       </div>
       <section id="about" className={styles.detail}><a href="#index" onClick={returnToIndex} className={styles.back}>↑ INDEX</a><p>03 / ABOUT</p><h1>Muhammad Arya Kamal.</h1><p>Information Systems student at Telkom University. Building web and mobile applications, AI integrations and automation systems.</p><Link href="/academy">SELECTED WORK ↗</Link></section>
       <section id="contact" className={styles.detail}><a href="#index" onClick={returnToIndex} className={styles.back}>↑ INDEX</a><p>04 / CONTACT</p><h2>Let’s talk.</h2><a href="mailto:aryakaml24@gmail.com">EMAIL ↗</a><a href="https://github.com/aryakamwys">GITHUB ↗</a><a href="https://linkedin.com/in/muhammadaryakamal/">LINKEDIN ↗</a></section>
+      {intro && <div className={styles.splash}><div className={styles.splashPaper}><strong>ARYA<br/>KAMAL.</strong><small>PERSONAL FILES / 2026</small><svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L48 54L100 7M0 90L48 54L82 130M48 54L100 95M48 54L25 0M48 54L0 115" fill="none" stroke="#aaa497" strokeWidth=".7"/></svg></div><button type="button" className={styles.skipIntro} onClick={skipIntro}>SKIP INTRO ↗</button></div>}
     </main>
   );
 }
