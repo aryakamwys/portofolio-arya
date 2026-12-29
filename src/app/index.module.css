@@ -47,9 +47,7 @@
 .stamp{left:74%;top:48%;font-size:18px;padding:5px}
 .location{font-size:9px;padding-bottom:0}
 }
-@media(prefers-reduced-motion:reduce){.index{scroll-behavior:auto}
-.folder{transition:none}
-}
+
 
 .header{flex:none}
 .detail:target{display:block;position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
@@ -88,7 +86,7 @@
 @keyframes detailEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .index[data-returning] .folders{animation:folderReturn 420ms ease both}
 @keyframes folderReturn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.folder .visual{transition:none}.index:not([data-opening]) .folder[data-hovered="true"] .visual,.index:not([data-opening]) .folder:focus-visible .visual{transform:none}.index[data-opening] .folder[data-active="true"],.index[data-opening] .folder[data-active="true"] *,.detail:target,.index[data-returning] .folders{animation:none!important}}
+
 
 .splash{position:absolute;inset:0;z-index:100;background:#e9e7df;display:grid;place-items:center;overflow:hidden;animation:splashOut 450ms 1650ms both;pointer-events:none}
 .splashPaper{position:relative;width:min(68vw,320px);aspect-ratio:3/4;background:#fffdf4;border:1px solid #c9c5b9;box-shadow:5px 8px 0 #0001;display:flex;flex-direction:column;justify-content:center;padding:9%;color:#222;transform-origin:center;animation:crumplePaper 1650ms cubic-bezier(.45,.05,.4,1) both}
@@ -108,7 +106,7 @@
 @keyframes stickerBounce{0%,100%{translate:0 0}45%{translate:0 -9px}}
 .hit{width:100%;height:100%}
 @media(max-width:700px){.headerRight{gap:5px}.soundToggle{font-size:9px;padding:5px}.edition{display:none}}
-@media(prefers-reduced-motion:reduce){.splash,.index[data-intro] .folder,.folder[data-hovered="true"] *{animation:none!important}.splash{display:none}}
+
 
 /* Compact portrait layout: preserve four full-width folder tabs and safe areas. */
 @media screen and (max-width:767px){
@@ -149,4 +147,9 @@
 .index[data-opening] .folder{pointer-events:none}
 .splashBall{position:absolute;width:min(28vw,150px);height:auto;object-fit:contain;animation:ballDrop 1650ms ease-in both}
 @keyframes ballDrop{0%,55%{opacity:0;transform:scale(.3)}65%{opacity:1;transform:scale(1)}100%{opacity:1;transform:translateY(85dvh) rotate(220deg)}}
-@media(prefers-reduced-motion:reduce){.index:not([data-opening]) .folder:hover .visual{transform:none}}
+
+
+.index:not([data-motion="off"]):not([data-opening]) .folder:is(:hover,[data-hovered="true"],:focus-visible) .visual{transform:translateY(-18px);transition:transform 280ms cubic-bezier(.22,.8,.25,1)}
+.index[data-motion="off"] *, .index[data-motion="off"] *::before,.index[data-motion="off"] *::after{animation:none!important;transition:none!important}
+.index[data-motion="off"] .folder .visual{transform:none!important}
+.index[data-motion="off"] .splash{display:none}
