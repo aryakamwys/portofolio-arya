@@ -17,10 +17,12 @@ export default function Home() {
   const router = useRouter();
   const [intro, setIntro] = useState(false);
   const [sound, setSound] = useState(true);
+  const [motion, setMotion] = useState(true);
   const audio = useRef<AudioContext | null>(null);
   useEffect(() => {
     const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    if (window.location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (localStorage.getItem("portfolio-motion") === "off") { setMotion(false); return; }
+    if (window.location.hash && window.location.hash !== "#index") return;
     if (sessionStorage.getItem("paper-intro-seen") && (navigation?.type !== "reload" || performance.timeOrigin.toString() === sessionStorage.getItem("paper-intro-document"))) return;
     sessionStorage.setItem("paper-intro-document", performance.timeOrigin.toString());
     const start = window.setTimeout(() => setIntro(true), 0);
@@ -59,7 +61,7 @@ export default function Home() {
     event.preventDefault();
     if (opening || intro) return;
     playPaper();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = !motion;
     setReturning(false);
     setHovered(null);
     setOpening(folder.color);
@@ -75,10 +77,10 @@ export default function Home() {
     setReturning(true);
   }
   return (
-    <main id="index" className={styles.index} data-intro={intro || undefined} data-opening={opening || undefined} data-returning={returning || undefined}>
+    <main id="index" className={styles.index} data-motion={motion ? "on" : "off"} data-intro={intro || undefined} data-opening={opening || undefined} data-returning={returning || undefined}>
       <header className={styles.header}>
         <div className={styles.identity}><Link href="/">ARYA KAMAL</Link><span>SOFTWARE ENGINEERING /<br/>WEB / MOBILE / AUTOMATION</span></div>
-        <div className={styles.headerRight}><button type="button" className={styles.soundToggle} aria-pressed={sound} onClick={() => setSound(value => !value)}>SOUND {sound ? "ON" : "OFF"}</button><span className={styles.edition}>PORTFOLIO INDEX<br/>2026 · VER. 01</span></div>
+        <div className={styles.headerRight}><button type="button" className={styles.soundToggle} aria-pressed={sound} onClick={() => setSound(value => !value)}>SOUND {sound ? "ON" : "OFF"}</button><button type="button" className={styles.soundToggle} aria-pressed={motion} onClick={() => { const next = !motion; setMotion(next); localStorage.setItem("portfolio-motion", next ? "on" : "off"); if (!next) skipIntro(); }}>MOTION {motion ? "ON" : "OFF"}</button><span className={styles.edition}>PORTFOLIO INDEX<br/>2026 · VER. 01</span></div>
       </header>
       <div className={styles.folders}>
         {folders.map((folder, i) => {
