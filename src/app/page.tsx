@@ -15,6 +15,7 @@ const folders = [
 export default function Home() {
   const router = useRouter();
   const [opening, setOpening] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
   const [returning, setReturning] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
@@ -29,6 +30,7 @@ export default function Home() {
     if (opening) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReturning(false);
+    setHovered(null);
     setOpening(folder.color);
     timer.current = setTimeout(() => {
       if (folder.href.startsWith("#")) { window.location.hash = folder.href; setOpening(null); }
@@ -50,7 +52,8 @@ export default function Home() {
         {folders.map((folder, i) => {
           const Entry = folder.href.startsWith("#") ? "a" : Link;
           return (
-          <Entry key={folder.title} href={folder.href} onClick={(event) => openFolder(event, folder)} data-active={opening === folder.color} className={`${styles.folder} ${styles[folder.color]}`}>
+          <Entry key={folder.title} href={folder.href} onClick={(event) => openFolder(event, folder)} data-active={opening === folder.color} data-hovered={hovered === folder.color} onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(folder.color); }} onPointerLeave={() => setHovered(value => value === folder.color ? null : value)} className={`${styles.folder} ${styles[folder.color]}`}>
+            <div className={styles.visual}>
             <svg className={styles.shape} viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true">
               <path d={i % 2 === 0 ? "M0 90 H140 C205 90 190 0 260 0 H755 C825 0 810 90 880 90 H1600 V220 H0 Z" : "M0 90 H705 C775 90 760 0 830 0 H1330 C1400 0 1385 90 1455 90 H1600 V220 H0 Z"} fill="currentColor"/>
             </svg>
@@ -59,6 +62,10 @@ export default function Home() {
             {i === 1 && <span className={styles.ticket} aria-hidden="true">↻ <small>OLD FILES<br/>KEEP EXPLORING</small></span>}
             {i === 2 && <span className={styles.note} aria-hidden="true">hello,<br/>world! <b>✷</b></span>}
             {i === 3 && <span className={styles.stamp} aria-hidden="true">✉ <small>SEND A NOTE</small></span>}
+            </div>
+            <svg className={styles.hit} viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true">
+              <path d={i % 2 === 0 ? "M0 90 H140 C205 90 190 0 260 0 H755 C825 0 810 90 880 90 H1600 V220 H0 Z" : "M0 90 H705 C775 90 760 0 830 0 H1330 C1400 0 1385 90 1455 90 H1600 V220 H0 Z"} fill="transparent"/>
+            </svg>
           </Entry>
           );
         })}
