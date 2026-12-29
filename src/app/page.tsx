@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import styles from "./index.module.css";
 
@@ -9,8 +13,35 @@ const folders = [
 ] as const;
 
 export default function Home() {
+  const router = useRouter();
+  const [opening, setOpening] = useState<string | null>(null);
+  const [returning, setReturning] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    const reset = () => { if (timer.current) clearTimeout(timer.current); setOpening(null); };
+    window.addEventListener("pageshow", reset);
+    window.addEventListener("popstate", reset);
+    return () => { window.removeEventListener("pageshow", reset); window.removeEventListener("popstate", reset); if (timer.current) clearTimeout(timer.current); };
+  }, []);
+  function openFolder(event: MouseEvent<HTMLAnchorElement>, folder: typeof folders[number]) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    if (opening) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setReturning(false);
+    setOpening(folder.color);
+    timer.current = setTimeout(() => {
+      if (folder.href.startsWith("#")) { window.location.hash = folder.href; setOpening(null); }
+      else { router.push(folder.href); setOpening(null); }
+    }, reduced ? 0 : 620);
+  }
+  function returnToIndex(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    window.location.hash = "index";
+    setReturning(true);
+  }
   return (
-    <main id="index" className={styles.index}>
+    <main id="index" className={styles.index} data-opening={opening || undefined} data-returning={returning || undefined}>
       <header className={styles.header}>
         <div className={styles.identity}><Link href="/">ARYA KAMAL</Link><span>SOFTWARE ENGINEERING /<br/>WEB / MOBILE / AUTOMATION</span></div>
         <span className={styles.edition}>PORTFOLIO INDEX<br/>2026 · VER. 01</span>
@@ -19,7 +50,7 @@ export default function Home() {
         {folders.map((folder, i) => {
           const Entry = folder.href.startsWith("#") ? "a" : Link;
           return (
-          <Entry key={folder.title} href={folder.href} className={`${styles.folder} ${styles[folder.color]}`}>
+          <Entry key={folder.title} href={folder.href} onClick={(event) => openFolder(event, folder)} data-active={opening === folder.color} className={`${styles.folder} ${styles[folder.color]}`}>
             <svg className={styles.shape} viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true">
               <path d={i % 2 === 0 ? "M0 90 H140 C205 90 190 0 260 0 H755 C825 0 810 90 880 90 H1600 V220 H0 Z" : "M0 90 H705 C775 90 760 0 830 0 H1330 C1400 0 1385 90 1455 90 H1600 V220 H0 Z"} fill="currentColor"/>
             </svg>
@@ -33,8 +64,8 @@ export default function Home() {
         })}
         <div className={styles.location}>INDONESIA <span>—</span> AVAILABLE FOR COLLABORATION</div>
       </div>
-      <section id="about" className={styles.detail}><a href="#index" className={styles.back}>↑ INDEX</a><p>03 / ABOUT</p><h1>Muhammad Arya Kamal.</h1><p>Information Systems student at Telkom University. Building web and mobile applications, AI integrations and automation systems.</p><Link href="/academy">SELECTED WORK ↗</Link></section>
-      <section id="contact" className={styles.detail}><a href="#index" className={styles.back}>↑ INDEX</a><p>04 / CONTACT</p><h2>Let’s talk.</h2><a href="mailto:aryakaml24@gmail.com">EMAIL ↗</a><a href="https://github.com/aryakamwys">GITHUB ↗</a><a href="https://linkedin.com/in/muhammadaryakamal/">LINKEDIN ↗</a></section>
+      <section id="about" className={styles.detail}><a href="#index" onClick={returnToIndex} className={styles.back}>↑ INDEX</a><p>03 / ABOUT</p><h1>Muhammad Arya Kamal.</h1><p>Information Systems student at Telkom University. Building web and mobile applications, AI integrations and automation systems.</p><Link href="/academy">SELECTED WORK ↗</Link></section>
+      <section id="contact" className={styles.detail}><a href="#index" onClick={returnToIndex} className={styles.back}>↑ INDEX</a><p>04 / CONTACT</p><h2>Let’s talk.</h2><a href="mailto:aryakaml24@gmail.com">EMAIL ↗</a><a href="https://github.com/aryakamwys">GITHUB ↗</a><a href="https://linkedin.com/in/muhammadaryakamal/">LINKEDIN ↗</a></section>
     </main>
   );
 }
