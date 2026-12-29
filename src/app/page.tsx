@@ -18,7 +18,10 @@ export default function Home() {
   const [sound, setSound] = useState(true);
   const audio = useRef<AudioContext | null>(null);
   useEffect(() => {
-    if (sessionStorage.getItem("paper-intro-seen") || window.location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (window.location.hash || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (sessionStorage.getItem("paper-intro-seen") && (navigation?.type !== "reload" || performance.timeOrigin.toString() === sessionStorage.getItem("paper-intro-document"))) return;
+    sessionStorage.setItem("paper-intro-document", performance.timeOrigin.toString());
     const start = window.setTimeout(() => setIntro(true), 0);
     const end = window.setTimeout(() => { setIntro(false); sessionStorage.setItem("paper-intro-seen", "1"); }, 2350);
     return () => { clearTimeout(start); clearTimeout(end); };
