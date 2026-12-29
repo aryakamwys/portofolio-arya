@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./index.module.css";
 
 const folders = [
@@ -64,7 +65,7 @@ export default function Home() {
     setOpening(folder.color);
     timer.current = setTimeout(() => {
       if (folder.href.startsWith("#")) { window.location.hash = folder.href; setOpening(null); }
-      else { router.push(folder.href); setOpening(null); }
+      else { router.push(folder.href); }
     }, reduced ? 0 : 620);
   }
   function returnToIndex(event: MouseEvent<HTMLAnchorElement>) {
@@ -89,14 +90,9 @@ export default function Home() {
               <path d={i % 2 === 0 ? "M0 90 H140 C205 90 190 0 260 0 H755 C825 0 810 90 880 90 H1600 V220 H0 Z" : "M0 90 H705 C775 90 760 0 830 0 H1330 C1400 0 1385 90 1455 90 H1600 V220 H0 Z"} fill="currentColor"/>
             </svg>
             <span className={styles.label}>{folder.number} {folder.title}</span>
-            {i === 0 && <><span className={styles.star} aria-hidden="true">✳</span><span className={styles.paper} aria-hidden="true"><img src="/academy-assets/lumpat/Screenshot%202026-06-17%20at%2017.13.14.png" alt=""/><small>BUILD / TEST / SHIP</small></span></>}
-            {i === 1 && <span className={styles.ticket} aria-hidden="true">↻ <small>OLD FILES<br/>KEEP EXPLORING</small></span>}
-            {i === 2 && <span className={styles.note} aria-hidden="true">hello,<br/>world! <b>✷</b></span>}
-            {i === 3 && <span className={styles.stamp} aria-hidden="true">✉ <small>SEND A NOTE</small></span>}
+            <Image className={styles.asset} src={`/${folder.color}.webp`} alt="" width={300} height={240} priority />
             </div>
-            <svg className={styles.hit} viewBox="0 0 1600 220" preserveAspectRatio="none" aria-hidden="true">
-              <path d={i % 2 === 0 ? "M0 90 H140 C205 90 190 0 260 0 H755 C825 0 810 90 880 90 H1600 V220 H0 Z" : "M0 90 H705 C775 90 760 0 830 0 H1330 C1400 0 1385 90 1455 90 H1600 V220 H0 Z"} fill="transparent"/>
-            </svg>
+            
           </Entry>
           );
         })}
@@ -104,7 +100,7 @@ export default function Home() {
       </div>
       <section id="about" className={styles.detail}><a href="#index" onClick={returnToIndex} className={styles.back}>↑ INDEX</a><p>03 / ABOUT</p><h1>Muhammad Arya Kamal.</h1><p>Information Systems student at Telkom University. Building web and mobile applications, AI integrations and automation systems.</p><Link href="/academy">SELECTED WORK ↗</Link></section>
       <section id="contact" className={styles.detail}><a href="#index" onClick={returnToIndex} className={styles.back}>↑ INDEX</a><p>04 / CONTACT</p><h2>Let’s talk.</h2><a href="mailto:aryakaml24@gmail.com">EMAIL ↗</a><a href="https://github.com/aryakamwys">GITHUB ↗</a><a href="https://linkedin.com/in/muhammadaryakamal/">LINKEDIN ↗</a></section>
-      {intro && <div className={styles.splash}><div className={styles.splashPaper}><strong>ARYA<br/>KAMAL.</strong><small>PERSONAL FILES / 2026</small><svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L48 54L100 7M0 90L48 54L82 130M48 54L100 95M48 54L25 0M48 54L0 115" fill="none" stroke="#aaa497" strokeWidth=".7"/></svg></div><button type="button" className={styles.skipIntro} onClick={skipIntro}>SKIP INTRO ↗</button></div>}
+      {intro && <div className={styles.splash}><div className={styles.splashPaper}><strong>ARYA<br/>KAMAL.</strong><small>PERSONAL FILES / 2026</small><svg viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L48 54L100 7M0 90L48 54L82 130M48 54L100 95M48 54L25 0M48 54L0 115" fill="none" stroke="#aaa497" strokeWidth=".7"/></svg></div><Image src="/ball.webp" className={styles.splashBall} alt="" width={150} height={150} priority /><button type="button" className={styles.skipIntro} onClick={skipIntro}>SKIP INTRO ↗</button></div>}
     </main>
   );
 }
