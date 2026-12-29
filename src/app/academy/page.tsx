@@ -132,6 +132,27 @@ export default function AcademyPortfolio() {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: `
+        @media screen and (max-width: 1199px) {
+          .academy-scroll { height: 100dvh; width: 100%; overflow-x: hidden; }
+          .academy-sheet { width: calc(100% - 32px); height: auto; padding: 24px; margin-bottom: 24px; overflow: visible; }
+          .academy-columns { flex-direction: column; gap: 24px; overflow: visible; }
+          .academy-columns > div { width: 100%; min-width: 0; overflow: visible; }
+          .academy-columns h3 { font-size: 16px; letter-spacing: .04em; }
+          .academy-columns ul { text-align: left; }
+          .academy-media { width: 100%; }
+          .academy-media img { height: auto; max-width: 100%; }
+          .academy-media .grid { grid-template-rows: auto; gap: 8px; }
+          .academy-footer { flex-wrap: wrap; gap: 12px; align-items: start; }
+          .academy-footer > div { width: calc(50% - 6px); padding: 0; overflow-wrap: anywhere; text-align: left; align-items: start; }
+          .academy-print { display: none; }
+        }
+        @media screen and (max-width: 480px) {
+          .academy-sheet { padding: 16px; }
+          .academy-media .flex-1.min-h-0:not(.grid) { flex-wrap: wrap; }
+          .academy-media .flex-1.min-h-0 > div { min-width: 100%; }
+          .academy-columns h3 { font-size: 14px; }
+          .academy-footer > div { width: 100%; }
+        }
         @media print {
           @page {
             size: A4 landscape;
@@ -144,10 +165,11 @@ export default function AcademyPortfolio() {
         }
       `}} />
       
-      <div className="absolute inset-0 z-[100] h-screen w-screen overflow-y-auto bg-[var(--color-canvas)] text-[var(--color-navy)] print:h-auto print:w-auto print:overflow-visible font-sans">
+      <div className="academy-scroll absolute inset-0 z-[100] h-screen w-screen overflow-y-auto bg-[var(--color-canvas)] text-[var(--color-navy)] print:h-auto print:w-auto print:overflow-visible font-sans">
         <div className="mx-auto flex w-full flex-col items-center bg-[var(--color-canvas)] pb-20 print:bg-white print:pb-0">
           
-          <div className="my-8 rounded-none border-2 border-[var(--color-navy)] bg-[var(--color-cream)] px-6 py-3 text-sm font-mono rounded-[2%_98%_3%_97%/97%_3%_98%_2%] shadow-md print:hidden flex items-center gap-4">
+          <a href="/" className="self-start mx-4 mt-5 min-h-11 flex items-center font-mono text-sm print:hidden">← PORTFOLIO INDEX</a>
+          <div className="academy-print my-8 rounded-none border-2 border-[var(--color-navy)] bg-[var(--color-cream)] px-6 py-3 text-sm font-mono rounded-[2%_98%_3%_97%/97%_3%_98%_2%] shadow-md print:hidden flex items-center gap-4">
             <span>Press Cmd+P or Ctrl+P to Print/Save as PDF</span>
             <Squiggle className="w-16 h-4 text-[var(--color-accent)]" />
           </div>
@@ -165,14 +187,14 @@ export default function AcademyPortfolio() {
             return (
               <section 
                 key={project.name} 
-                className="relative flex flex-col justify-between mb-12 w-[297mm] h-[210mm] border-2 border-[var(--color-navy)] bg-[var(--color-canvas)] p-12 rounded-[1%_99%_2%_98%/98%_2%_99%_1%] shadow-md print:mb-0 print:border-none print:shadow-none print:break-after-page print:p-12 box-border overflow-hidden"
+                className="academy-sheet relative flex flex-col justify-between mb-12 w-[297mm] h-[210mm] border-2 border-[var(--color-navy)] bg-[var(--color-canvas)] p-12 rounded-[1%_99%_2%_98%/98%_2%_99%_1%] shadow-md print:mb-0 print:border-none print:shadow-none print:break-after-page print:p-12 box-border overflow-hidden"
               >
                 {/* Decorative Doodle for each page */}
                 {index === 0 && <HandDrawnStar className="absolute top-6 right-8 w-16 h-16 text-[var(--color-accent)] rotate-12 opacity-80" />}
                 {index === 1 && <Sparkle className="absolute top-10 right-10 w-12 h-12 text-blue-500 rotate-45 opacity-80" />}
                 {index === 2 && <SmileyFace className="absolute top-6 right-8 w-14 h-14 text-orange-500 opacity-80" />}
                 
-                <div className="flex flex-1 gap-12 overflow-hidden relative z-10">
+                <div className="academy-columns flex flex-1 gap-12 overflow-hidden relative z-10">
                   
                   <div className="w-[28%] flex flex-col gap-6 relative">
                     {index === 3 && <SwirlyArrow className="absolute -left-16 top-20 w-12 h-12 text-green-500 opacity-60" />}
@@ -212,13 +234,13 @@ export default function AcademyPortfolio() {
                       </ul>
                     </div>
 
-                    <div className="flex-1 mt-2 p-1 flex flex-col items-center justify-center min-h-0 overflow-visible">
+                    <div className="academy-media flex-1 mt-2 p-1 flex flex-col items-center justify-center min-h-0 overflow-visible">
                       {getProjectMedia(project.name)}
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t-2 border-[var(--color-navy)] flex justify-between items-end font-mono text-sm leading-relaxed shrink-0 relative z-10">
+                <div className="academy-footer mt-4 pt-3 border-t-2 border-[var(--color-navy)] flex justify-between items-end font-mono text-sm leading-relaxed shrink-0 relative z-10">
                   <div className="w-[25%] pr-4">
                     <p className="font-bold text-[14px]">Muhammad Arya Kamal.</p>
                   </div>
