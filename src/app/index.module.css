@@ -141,59 +141,12 @@
 }
 @media(pointer:coarse){.index:not([data-opening]) .folder:active .visual{transform:translateY(-8px)}}
 
-/* Image-backed folder artwork, with a stationary rectangular interaction band. */
-.folder{pointer-events:auto;clip-path:none}
-.folder .hit{display:none}
-.folder .visual{isolation:isolate}
-.folder .shape{z-index:-1}
-.folder .asset{position:absolute;right:8%;top:0;width:clamp(100px,19vw,300px);height:70%;object-fit:contain;object-position:center;filter:drop-shadow(2px 3px 0 #0001);transition:transform 280ms ease;pointer-events:none}
-.archive .asset,.contact .asset{right:auto;left:12%}
-.folder .label{z-index:2}
-.index:not([data-opening]) .folder:hover .visual,.index:not([data-opening]) .folder[data-hovered="true"] .visual{transform:translateY(-18px)}
-.folder:hover .asset,.folder[data-hovered="true"] .asset{transform:rotate(-5deg) translateY(-6px)}
+
+.folder{pointer-events:auto;cursor:pointer}
+.folder .hit,.folder .asset{display:none}
+.folder .shape{display:block}
+.index:not([data-opening]) .folder:hover .visual{transform:translateY(-18px)}
 .index[data-opening] .folder{pointer-events:none}
-.index[data-opening] .folder[data-active="true"] .asset{animation:labelExit 300ms ease forwards}
-.splashPaper{animation:paperToBall 1650ms ease both}
-.splashBall{position:absolute;width:min(28vw,150px);aspect-ratio:1;object-fit:contain;animation:ballDrop 1650ms cubic-bezier(.4,0,.8,1) both}
-@keyframes paperToBall{0%,28%{transform:rotate(-4deg);opacity:1}55%{transform:scale(.25,.18) rotate(25deg);opacity:1}65%,100%{transform:scale(.15);opacity:0}}
-@keyframes ballDrop{0%,52%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(.7) rotate(20deg)}72%{opacity:1;transform:scale(1) rotate(40deg)}100%{opacity:1;transform:translateY(85dvh) rotate(220deg) scale(.8)}}
-@media screen and (max-width:767px){.folder .asset{right:7%;width:clamp(65px,23vw,150px);height:58%;top:23%}.archive .asset,.contact .asset{right:auto;left:8%}}
-@media(prefers-reduced-motion:reduce){.index:not([data-opening]) .folder:hover .visual,.index:not([data-opening]) .folder[data-hovered="true"] .visual,.folder:hover .asset,.folder[data-hovered="true"] .asset{transform:none}.folder .asset{transition:none}}
-
-/* The illustrated folder IS the navigation surface. */
-.folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-content:initial;gap:clamp(12px,2vw,36px);padding:24px 6% 48px}
-.folder.work,.folder.archive,.folder.about,.folder.contact{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1.12;min-width:0;cursor:pointer}
-.folder .shape{display:none}
-.folder .visual{inset:0;display:block}
-.folder .asset,.archive .asset,.contact .asset{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 4px #0001);transform:none}
-.folder .label,.archive .label,.contact .label{left:12%;top:45%;font-size:clamp(14px,2vw,34px);letter-spacing:-.065em;white-space:nowrap}
-.folder:hover .asset,.folder[data-hovered="true"] .asset{transform:rotate(-2deg)}
-.index[data-opening] .folder[data-active="true"]{animation:artOpen 620ms cubic-bezier(.65,0,.22,1) forwards}
-.index[data-opening] .folder:not([data-active="true"]){opacity:0;transition:opacity 300ms}
-@keyframes artOpen{0%{transform:scale(1)}45%{transform:translateY(-24px) scale(1.12)}100%{transform:scale(1.5);opacity:0}}
-@media(max-width:767px){.folders{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px 5% 40px;align-items:center}.folder.work,.folder.archive,.folder.about,.folder.contact{height:100%;aspect-ratio:auto;max-height:34dvh}.folder .label,.archive .label,.contact .label{font-size:clamp(12px,3.6vw,24px);left:12%;top:46%}}
-@media(prefers-reduced-motion:reduce){.folder:hover .asset,.folder[data-hovered="true"] .asset{transform:none}}
-
-/* Stacked illustrated files, alternating tab alignment. */
-.folders{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;padding:8px 0 36px;isolation:isolate}
-.folder.work,.folder.archive,.folder.about,.folder.contact{position:relative;inset:auto;width:100%;height:24%;max-height:none;aspect-ratio:auto;flex-shrink:0}
-.folder .visual{inset:0 5%;overflow:hidden}
-.folder .asset,.archive .asset,.contact .asset{inset:0;width:100%;height:100%;object-fit:fill;filter:none;transform:none}
-.folder .label,.archive .label,.contact .label{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-style:italic;letter-spacing:-.045em;font-size:clamp(24px,4.1vw,68px);top:47%;left:18%;line-height:1}
-.archive .label,.contact .label{left:55%}
-.archive .asset,.contact .asset{scale:-1 1}
-.folder:hover .asset,.folder[data-hovered="true"] .asset{transform:none}
-.folder:hover .visual,.folder[data-hovered="true"] .visual{overflow:visible}
-@media(max-width:767px){.folders{display:flex;gap:0;padding:8px 0 32px}.folder.work,.folder.archive,.folder.about,.folder.contact{height:24%;max-height:none}.folder .visual{inset:0 3%}.folder .label,.archive .label,.contact .label{font-size:clamp(19px,5.5vw,34px);left:15%;top:46%}.archive .label,.contact .label{left:49%}}
-
-/* Preserve the original artwork proportions; overlap rather than stretch. */
-.folders{display:flex;align-items:center;justify-content:flex-start;padding:12px 0 36px;gap:0;--file-width:min(54vw,55dvh,560px)}
-.folder.work,.folder.archive,.folder.about,.folder.contact{width:var(--file-width);height:23%;flex-shrink:0;max-height:none}
-.folder.work,.folder.about{margin-right:min(22vw,240px)}
-.folder.archive,.folder.contact{margin-left:min(22vw,240px)}
-.folder .visual{inset:0;overflow:visible}
-.folder .asset,.archive .asset,.contact .asset{inset:auto;left:0;top:0;width:100%;height:auto;aspect-ratio:1.25;object-fit:contain;scale:none;filter:drop-shadow(0 3px 3px #0002)}
-.folder .label,.archive .label,.contact .label{left:12%;top:calc(var(--file-width) * .24);font-size:clamp(18px,2.6vw,42px);font-style:normal;z-index:2}
-.folder.contact .asset{height:100%;width:100%;object-fit:contain;aspect-ratio:auto}
-.folder.contact .label{top:48%;left:50%;transform:translateX(-50%)}
-@media(max-width:767px){.folders{--file-width:min(70vw,44dvh);padding-top:8px}.folder.work,.folder.about{margin-right:12vw}.folder.archive,.folder.contact{margin-left:12vw}.folder .label,.archive .label,.contact .label{font-size:clamp(16px,4.6vw,28px)}}
+.splashBall{position:absolute;width:min(28vw,150px);height:auto;object-fit:contain;animation:ballDrop 1650ms ease-in both}
+@keyframes ballDrop{0%,55%{opacity:0;transform:scale(.3)}65%{opacity:1;transform:scale(1)}100%{opacity:1;transform:translateY(85dvh) rotate(220deg)}}
+@media(prefers-reduced-motion:reduce){.index:not([data-opening]) .folder:hover .visual{transform:none}}
