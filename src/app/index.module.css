@@ -140,3 +140,22 @@
 .splashPaper{width:min(32vw,45dvh);padding:12px}.splashPaper strong{font-size:22px}
 }
 @media(pointer:coarse){.index:not([data-opening]) .folder:active .visual{transform:translateY(-8px)}}
+
+/* Image-backed folder artwork, with a stationary rectangular interaction band. */
+.folder{pointer-events:auto;clip-path:none}
+.folder .hit{display:none}
+.folder .visual{isolation:isolate}
+.folder .shape{z-index:-1}
+.folder .asset{position:absolute;right:8%;top:0;width:clamp(100px,19vw,300px);height:70%;object-fit:contain;object-position:center;filter:drop-shadow(2px 3px 0 #0001);transition:transform 280ms ease;pointer-events:none}
+.archive .asset,.contact .asset{right:auto;left:12%}
+.folder .label{z-index:2}
+.index:not([data-opening]) .folder:hover .visual,.index:not([data-opening]) .folder[data-hovered="true"] .visual{transform:translateY(-18px)}
+.folder:hover .asset,.folder[data-hovered="true"] .asset{transform:rotate(-5deg) translateY(-6px)}
+.index[data-opening] .folder{pointer-events:none}
+.index[data-opening] .folder[data-active="true"] .asset{animation:labelExit 300ms ease forwards}
+.splashPaper{animation:paperToBall 1650ms ease both}
+.splashBall{position:absolute;width:min(28vw,150px);aspect-ratio:1;object-fit:contain;animation:ballDrop 1650ms cubic-bezier(.4,0,.8,1) both}
+@keyframes paperToBall{0%,28%{transform:rotate(-4deg);opacity:1}55%{transform:scale(.25,.18) rotate(25deg);opacity:1}65%,100%{transform:scale(.15);opacity:0}}
+@keyframes ballDrop{0%,52%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(.7) rotate(20deg)}72%{opacity:1;transform:scale(1) rotate(40deg)}100%{opacity:1;transform:translateY(85dvh) rotate(220deg) scale(.8)}}
+@media screen and (max-width:767px){.folder .asset{right:7%;width:clamp(65px,23vw,150px);height:58%;top:23%}.archive .asset,.contact .asset{right:auto;left:8%}}
+@media(prefers-reduced-motion:reduce){.index:not([data-opening]) .folder:hover .visual,.index:not([data-opening]) .folder[data-hovered="true"] .visual,.folder:hover .asset,.folder[data-hovered="true"] .asset{transform:none}.folder .asset{transition:none}}
